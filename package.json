@@ -1,0 +1,16 @@
+{
+  "name": "multi-desk",
+  "version": "1.0.0",
+  "description": " Tools for productivity at your fingertips.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-reload": "^2.0.0-alpha.1"
+  },
+  "dependencies": {
+    "electron-context-menu": "^4.0.4"
+  }
+}

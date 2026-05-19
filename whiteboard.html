@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MultiDesk Whiteboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+
+<body class="bg-[#0f172a] text-white flex h-screen overflow-hidden">
+
+  <!-- 🧭 Sidebar -->
+  <aside class="w-20 bg-[#141c2c] flex flex-col items-center py-5 space-y-8 shadow-lg">
+    <div class="text-3xl font-bold bg-white text-[#141c2c] rounded-full w-12 h-12 flex items-center justify-center">MD</div>
+
+    <nav class="flex flex-col space-y-6 text-xl">
+      <a href="notepad.html" title="Notepad"><i class="fa-solid fa-file-lines hover:text-blue-400"></i></a>
+      <a href="todo.html" title="To-Do"><i class="fa-solid fa-list-check hover:text-blue-400"></i></a>
+      <a href="calculator.html" title="Calculator"><i class="fa-solid fa-calculator hover:text-blue-400"></i></a>
+      <a href="notes.html" title="Notes"><i class="fa-solid fa-clipboard hover:text-blue-400"></i></a>
+      <a href="summary.html" title="Summarizer"><i class="fa-solid fa-file-pen hover:text-blue-400"></i></a>
+      <a href="whiteboard.html" title="Whiteboard" class="text-blue-400"><i class="fa-solid fa-pen-nib"></i></a>
+    </nav>
+  </aside>
+
+  <!-- 🧰 Main Whiteboard Section -->
+  <main class="flex-1 flex flex-col items-center overflow-hidden relative">
+
+    <!-- Toolbar -->
+    <div id="toolbar"
+      class="flex items-center justify-center space-x-4 bg-[#1e293b] shadow-md rounded-b-xl py-3 px-6 mt-4 transition-all duration-500 ease-in-out relative">
+
+      <button id="pen" class="tool-btn active text-2xl hover:text-blue-400"><i class="fa-solid fa-pen"></i></button>
+      <button id="eraser" class="tool-btn text-2xl hover:text-blue-400"><i class="fa-solid fa-eraser"></i></button>
+      <button id="addText" class="tool-btn text-2xl hover:text-blue-400"><i class="fa-solid fa-font"></i></button>
+
+      <!-- Shapes button -->
+      <div class="relative">
+        <button id="shapesBtn" class="tool-btn text-2xl hover:text-blue-400"><i class="fa-solid fa-shapes"></i></button>
+
+        <!-- Shapes menu (hidden by default, slides right) -->
+        <div id="shapesMenu"
+          class="absolute top-0 left-full flex space-x-3 bg-[#1e293b] border border-gray-600 rounded-xl p-3 opacity-0 scale-0 transform transition-all duration-300 ease-in-out">
+          <button class="shape-btn" data-shape="rect" title="Rectangle"><i class="fa-regular fa-square"></i></button>
+          <button class="shape-btn" data-shape="square" title="Square"><i class="fa-solid fa-square-full"></i></button>
+          <button class="shape-btn" data-shape="circle" title="Circle"><i class="fa-solid fa-circle"></i></button>
+          <button class="shape-btn" data-shape="ellipse" title="Ellipse"><i class="fa-regular fa-circle"></i></button>
+          <button class="shape-btn" data-shape="triangle" title="Triangle"><i class="fa-solid fa-play rotate-[-90deg]"></i></button>
+          <button class="shape-btn" data-shape="diamond" title="Diamond"><i class="fa-solid fa-diamond"></i></button>
+          <button class="shape-btn" data-shape="arrow" title="Arrow"><i class="fa-solid fa-arrow-right"></i></button>
+          <button class="shape-btn" data-shape="line" title="Line"><i class="fa-solid fa-slash"></i></button>
+        </div>
+      </div>
+
+      <!-- Color, Size, Undo/Redo, Clear -->
+      <input type="color" id="colorPicker" class="w-10 h-10 border-0 rounded-full cursor-pointer" value="#000000">
+      <input type="range" id="sizeSlider" min="1" max="50" value="2" class="w-32 accent-blue-400 cursor-pointer">
+      <span id="sizeLabel" class="text-sm text-gray-300">2</span>
+
+      <button id="undoBtn" class="tool-btn text-xl hover:text-blue-400"><i class="fa-solid fa-rotate-left"></i></button>
+      <button id="redoBtn" class="tool-btn text-xl hover:text-blue-400"><i class="fa-solid fa-rotate-right"></i></button>
+      <button id="clearBtn" class="tool-btn text-xl hover:text-red-500"><i class="fa-solid fa-trash"></i></button>
+    </div>
+
+    <!-- Canvas Frame -->
+    <div class="relative w-[1600px] h-[880px] mt-4 border-2 border-gray-700 rounded-xl overflow-y-scroll bg-white">
+      <canvas id="canvas" width="1600" height="1600" class="block"></canvas>
+    </div>
+  </main>
+
+  <script src="whiteboard.js"></script>
+</body>
+</html>

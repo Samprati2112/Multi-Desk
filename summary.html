@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MultiDesk Summarizer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+
+<body class="bg-[#0f172a] text-white flex h-screen overflow-hidden">
+
+  <!-- 🧭 Sidebar -->
+  <aside class="w-20 bg-[#141c2c] flex flex-col items-center py-5 space-y-8 shadow-lg">
+    <div id="appLogo" class="text-3xl font-bold bg-white text-[#141c2c] rounded-full w-12 h-12 flex items-center justify-center">MD</div>
+
+    <nav id="sideNav" class="flex flex-col space-y-6 text-xl">
+      <a href="notepad.html" id="navNotepad" title="Notepad"><i class="fa-solid fa-file-lines hover:text-blue-400"></i></a>
+      <a href="todo.html" id="navTodo" title="To-Do"><i class="fa-solid fa-list-check hover:text-blue-400"></i></a>
+      <a href="calculator.html" id="navCalc" title="Calculator"><i class="fa-solid fa-calculator hover:text-blue-400"></i></a>
+      <a href="notes.html" id="navNotes" title="Notes"><i class="fa-solid fa-clipboard hover:text-blue-400"></i></a>
+      <a href="summary.html" id="navSummary" title="Summarizer" class="text-blue-400"><i class="fa-solid fa-file-pen"></i></a>
+      <a href="whiteboard.html" id="navWhiteboard" title="Whiteboard"><i class="fa-solid fa-pen-nib hover:text-blue-400"></i></a>
+    </nav>
+  </aside>
+
+  <!-- 📝 Main Summarizer Section -->
+  <main class="flex-1 flex flex-col items-center overflow-hidden p-6">
+    <div class="w-full max-w-5xl">
+      
+      <!-- Header -->
+      <div class="mb-6">
+        <h1 class="text-3xl font-bold text-blue-400 mb-2">Auto Summarizer</h1>
+        <p class="text-gray-400 text-sm">Copy any text to automatically generate a smart summary with key points</p>
+      </div>
+
+      <div class="bg-[#111827] border border-gray-700 rounded-lg p-4 mb-6 flex flex-col gap-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="text-sm font-semibold text-white">Hybrid mode</div>
+            <div class="text-xs text-gray-400">Local summarizer is always available. Gemini is used only when you save your own API key and the app is online.</div>
+          </div>
+          <div id="aiModeBadge" class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-700 text-slate-100">Checking...</div>
+        </div>
+
+        <div class="flex flex-wrap gap-3">
+          <button id="setGeminiKeyBtn" class="bg-indigo-600 hover:bg-indigo-700 px-4 py-2 rounded text-white text-sm flex items-center gap-2">
+            <i class="fa-solid fa-key"></i>
+            Add / Update Gemini API Key
+          </button>
+          <button id="clearGeminiKeyBtn" class="bg-slate-700 hover:bg-slate-600 px-4 py-2 rounded text-white text-sm flex items-center gap-2">
+            <i class="fa-solid fa-trash"></i>
+            Remove Key
+          </button>
+        </div>
+
+        <div id="geminiKeyPanel" class="hidden bg-[#0f172a] border border-gray-700 rounded-lg p-4 flex flex-col gap-3">
+          <div class="text-sm font-semibold text-white">Gemini API key</div>
+          <p class="text-xs text-gray-400">
+            Paste the key from Google AI Studio here. It is saved only on this computer inside your app data folder.
+          </p>
+          <textarea id="geminiKeyInput" rows="3" class="w-full bg-[#111827] border border-gray-600 rounded px-3 py-2 text-sm text-white outline-none focus:border-indigo-500" placeholder="AIza..."></textarea>
+          <div class="flex flex-wrap gap-2">
+            <button id="saveGeminiKeyBtn" class="bg-emerald-600 hover:bg-emerald-700 px-4 py-2 rounded text-white text-sm flex items-center gap-2">
+              <i class="fa-solid fa-floppy-disk"></i>
+              Save Key
+            </button>
+            <button id="cancelGeminiKeyBtn" class="bg-slate-700 hover:bg-slate-600 px-4 py-2 rounded text-white text-sm">
+              Cancel
+            </button>
+          </div>
+        </div>
+
+        <div class="text-xs text-gray-400 leading-relaxed">
+          Get a free key from Google AI Studio, paste it here, and save it. The app stores the key only on this computer in your app data folder.
+        </div>
+      </div>
+
+      <!-- Status -->
+      <div id="statusBox" class="bg-blue-900 border border-blue-700 rounded-lg p-4 mb-6 text-sm hidden">
+        <i class="fa-solid fa-info-circle mr-2"></i>
+        <span id="statusText">Waiting for clipboard content...</span>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex gap-3 mb-6">
+        <button id="saveCurrentBtn" class="bg-green-600 hover:bg-green-700 px-4 py-2 rounded text-white text-sm flex items-center gap-2" disabled>
+          <i class="fa-solid fa-floppy-disk"></i>
+          Save Summary
+        </button>
+        <button id="saveAsFileBtn" class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded text-white text-sm flex items-center gap-2" disabled>
+          <i class="fa-solid fa-file-export"></i>
+          Export as TXT
+        </button>
+        <button id="saveToNotesBtn" class="bg-purple-600 hover:bg-purple-700 px-4 py-2 rounded text-white text-sm flex items-center gap-2" disabled>
+          <i class="fa-solid fa-note-sticky"></i>
+          Add to Notes
+        </button>
+      </div>
+
+      <!-- Summaries Container -->
+      <div class="h-[calc(100vh-300px)] overflow-y-auto pb-6">
+        
+        <!-- Summary & Keywords Panel -->
+        <div class="bg-[#1e293b] rounded-lg shadow-lg p-8 border border-gray-700 flex flex-col">
+          
+          <!-- Smart Heading -->
+          <div class="mb-6 pb-6 border-b border-gray-600">
+            <h2 id="summaryHeading" class="text-2xl font-bold text-blue-400 flex items-center">
+              <i class="fa-solid fa-sparkles mr-3 text-yellow-400"></i>
+              <span>Summary Title Will Appear Here</span>
+            </h2>
+          </div>
+
+          <!-- Summary Section -->
+          <div class="mb-8 flex-1">
+            <h3 class="text-lg font-semibold text-green-400 mb-4 flex items-center">
+              <i class="fa-solid fa-lightbulb mr-2"></i>
+              Key Points
+            </h3>
+            <ul id="summaryBullets" class="space-y-3">
+              <li class="text-gray-500 italic text-sm">
+                <i class="fa-solid fa-arrow-right text-yellow-400 mr-2"></i>
+                Key points will appear here...
+              </li>
+            </ul>
+          </div>
+
+          <!-- Keywords Section -->
+          <div class="border-t border-gray-600 pt-6">
+            <h3 class="text-sm font-semibold text-purple-400 mb-4 flex items-center">
+              <i class="fa-solid fa-tag mr-2"></i>
+              Key Terms
+            </h3>
+            <div id="keywordsTags" class="flex flex-wrap gap-2">
+              <span class="bg-purple-900 text-purple-200 px-2 py-1 rounded text-xs">Loading...</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- History Section -->
+      <div class="mt-6 bg-[#1e293b] rounded-lg shadow-lg p-6 border border-gray-700">
+        <div class="flex justify-between items-center mb-4">
+          <h2 class="text-lg font-semibold text-blue-400 flex items-center">
+            <i class="fa-solid fa-history mr-2"></i>
+            Summary History
+          </h2>
+          <button id="clearHistoryBtn" class="bg-red-600 hover:bg-red-700 px-3 py-1 rounded text-sm text-white">
+            Clear All
+          </button>
+        </div>
+        <div id="historyContainer" class="max-h-40 overflow-y-auto space-y-2">
+          <p class="text-gray-500 italic text-sm">No summaries yet...</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="summerizer.js"></script>
+</body>
+</html>

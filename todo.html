@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MultiDesk - To-Do</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+  </head>
+  <body class="flex bg-[#0f172a] text-gray-100 h-screen overflow-hidden">
+    <aside class="w-20 bg-[#141c2c] flex flex-col items-center py-5 space-y-8 shadow-lg">
+      <div id="appLogo" class="text-3xl font-bold bg-white text-[#141c2c] rounded-full w-12 h-12 flex items-center justify-center">MD</div>
+      <nav id="sideNav" class="flex flex-col space-y-6 text-xl">
+        <a href="notepad.html" title="Notepad"><i class="fa-solid fa-file-lines hover:text-blue-400"></i></a>
+        <a href="todo.html" class="text-blue-400" title="To-Do"><i class="fa-solid fa-list-check"></i></a>
+        <a href="calculator.html" title="Calculator"><i class="fa-solid fa-calculator hover:text-blue-400"></i></a>
+        <a href="notes.html" title="Notes"><i class="fa-solid fa-clipboard hover:text-blue-400"></i></a>
+        <a href="summary.html" title="Summarizer"><i class="fa-solid fa-file-pen hover:text-blue-400"></i></a>
+        <a href="whiteboard.html" title="Whiteboard"><i class="fa-solid fa-pen-nib hover:text-blue-400"></i></a>
+      </nav>
+    </aside>
+
+    <main class="flex-1 overflow-y-auto p-6 md:p-10">
+      <section class="mx-auto w-full max-w-4xl">
+        <div class="rounded-2xl border border-slate-700 bg-slate-800/80 shadow-2xl p-6 md:p-8">
+          <div class="flex flex-wrap items-end justify-between gap-3 mb-6">
+            <div>
+              <h1 class="text-3xl font-bold text-blue-400">To-Do Dashboard</h1>
+              <p class="text-sm text-slate-400 mt-1">Plan your day and track progress in real time.</p>
+            </div>
+            <div id="statsText" class="text-sm text-slate-300">0 total • 0 active • 0 completed</div>
+          </div>
+
+          <div class="mb-6">
+            <div class="h-2 w-full rounded-full bg-slate-700 overflow-hidden">
+              <div id="progressBar" class="h-full bg-gradient-to-r from-cyan-400 to-blue-500 transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <p id="progressLabel" class="mt-2 text-xs text-slate-400">Progress: 0%</p>
+          </div>
+
+          <div class="flex gap-2 mb-6">
+            <input
+              id="newTaskInput"
+              type="text"
+              placeholder="Add a new task..."
+              class="flex-1 rounded-lg border border-slate-600 bg-slate-900 px-4 py-3 text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-blue-500"
+            />
+            <button id="addTaskBtn" class="rounded-lg bg-blue-600 hover:bg-blue-700 px-5 py-3 font-medium text-white">Add</button>
+          </div>
+
+          <div class="flex flex-wrap gap-2 mb-5">
+            <button id="filterAll" class="filter-btn rounded-full px-4 py-1.5 text-sm border border-slate-600 bg-slate-700 text-slate-100">All</button>
+            <button id="filterActive" class="filter-btn rounded-full px-4 py-1.5 text-sm border border-slate-600 bg-slate-900 text-slate-300">Active</button>
+            <button id="filterCompleted" class="filter-btn rounded-full px-4 py-1.5 text-sm border border-slate-600 bg-slate-900 text-slate-300">Completed</button>
+          </div>
+
+          <ul id="taskList" class="space-y-3 max-h-[420px] overflow-y-auto pr-1"></ul>
+
+          <div class="mt-6 flex flex-wrap gap-3 justify-end">
+            <button id="clearCompletedBtn" class="rounded-lg border border-amber-400/40 bg-amber-500/20 hover:bg-amber-500/30 px-4 py-2 text-amber-200">Clear Completed</button>
+            <button id="clearAllBtn" class="rounded-lg border border-rose-400/40 bg-rose-500/20 hover:bg-rose-500/30 px-4 py-2 text-rose-200">Clear All</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://kit.fontawesome.com/a2e8f9f5e8.js" crossorigin="anonymous"></script>
+    <script src="todo.js"></script>
+  </body>
+</html>

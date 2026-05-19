@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MultiDesk Calculator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+
+<body class="bg-[#0f172a] text-white flex h-screen overflow-hidden">
+
+  <!-- Sidebar -->
+  <aside class="w-20 bg-[#141c2c] flex flex-col items-center py-5 space-y-8 shadow-lg">
+    <div id="appLogo" class="text-3xl font-bold bg-white text-[#141c2c] rounded-full w-12 h-12 flex items-center justify-center">MD</div>
+
+    <nav id="sideNav" class="flex flex-col space-y-6 text-xl">
+      <a href="notepad.html" title="Notepad"><i class="fa-solid fa-file-lines hover:text-blue-400"></i></a>
+      <a href="todo.html" title="To-Do"><i class="fa-solid fa-list-check hover:text-blue-400"></i></a>
+      <a href="calculator.html" class="text-blue-400" title="Calculator"><i class="fa-solid fa-calculator"></i></a>
+      <a href="notes.html" title="Notes"><i class="fa-solid fa-clipboard hover:text-blue-400"></i></a>
+      <a href="summary.html" title="Summarizer"><i class="fa-solid fa-file-pen hover:text-blue-400"></i></a>
+      <a href="whiteboard.html" title="Whiteboard"><i class="fa-solid fa-pen-nib hover:text-blue-400"></i></a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="flex-1 flex flex-col items-center overflow-hidden relative">
+
+    <!-- Toolbar -->
+    <div class="flex items-center justify-center space-x-6 bg-[#1e293b] shadow-md rounded-b-xl py-3 px-6 mt-4">
+      <button id="btnCalcMode" class="bg-blue-500 text-white px-3 py-1 rounded hover:bg-blue-600">Calculator</button>
+      <button id="btnConvertMode" class="bg-gray-600 px-3 py-1 rounded hover:bg-blue-600">Converter</button>
+    </div>
+
+    <!-- Calculator Box -->
+    <div id="calcBox" class="mt-10 bg-[#1e293b] w-[480px] rounded-xl shadow-xl p-6 text-center transition-all duration-500">
+      <!-- Display -->
+      <div class="bg-[#0f172a] text-right text-2xl p-4 rounded-md mb-4" id="display">0</div>
+
+      <!-- Buttons -->
+      <div class="grid grid-cols-4 gap-3">
+        <button class="btn">7</button>
+        <button class="btn">8</button>
+        <button class="btn">9</button>
+        <button class="btn text-blue-400">/</button>
+
+        <button class="btn">4</button>
+        <button class="btn">5</button>
+        <button class="btn">6</button>
+        <button class="btn text-blue-400">*</button>
+
+        <button class="btn">1</button>
+        <button class="btn">2</button>
+        <button class="btn">3</button>
+        <button class="btn text-blue-400">-</button>
+
+        <button class="btn">0</button>
+        <button class="btn">.</button>
+        <button id="btnClear" class="btn text-red-400">C</button>
+        <button class="btn text-blue-400">+</button>
+
+        <button id="btnEqual" class="col-span-4 bg-blue-500 hover:bg-blue-600 text-white py-2 rounded-md mt-2">=</button>
+      </div>
+    </div>
+
+    <!-- Converter Box -->
+    <div id="convertBox" class="hidden mt-10 bg-[#1e293b] w-[480px] rounded-xl shadow-xl p-6 text-center">
+      <h3 class="text-lg mb-4 font-semibold">Unit Converter</h3>
+
+      <select id="convertCategory" class="bg-[#0f172a] text-white p-2 rounded w-full mb-4">
+        <option value="length">Length</option>
+        <option value="weight">Weight</option>
+        <option value="temperature">Temperature</option>
+      </select>
+
+      <div class="flex items-center justify-between space-x-2">
+        <input id="convertInput" type="number" placeholder="Enter value" class="p-2 rounded w-1/2 text-black">
+        <select id="fromUnit" class="bg-[#0f172a] text-white p-2 rounded w-1/4"></select>
+        <select id="toUnit" class="bg-[#0f172a] text-white p-2 rounded w-1/4"></select>
+      </div>
+
+      <p id="convertResult" class="text-xl mt-6 text-blue-400 font-semibold">Result: -</p>
+    </div>
+
+  </main>
+
+  <script src="calculator.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MultiDesk Notepad</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+
+<body class="bg-[#0f172a] text-white flex h-screen overflow-hidden">
+
+  <!-- 🧭 Sidebar -->
+  <aside class="w-20 bg-[#141c2c] flex flex-col items-center py-5 space-y-8 shadow-lg">
+    <div id="appLogo" class="text-3xl font-bold bg-white text-[#141c2c] rounded-full w-12 h-12 flex items-center justify-center">MD</div>
+
+    <nav id="sideNav" class="flex flex-col space-y-6 text-xl">
+      <a href="notepad.html" id="navNotepad" title="Notepad" class="text-blue-400"><i class="fa-solid fa-file-lines"></i></a>
+      <a href="todo.html" id="navTodo" title="To-Do"><i class="fa-solid fa-list-check hover:text-blue-400"></i></a>
+      <a href="calculator.html" id="navCalc" title="Calculator"><i class="fa-solid fa-calculator hover:text-blue-400"></i></a>
+      <a href="notes.html" id="navNotes" title="Notes"><i class="fa-solid fa-clipboard hover:text-blue-400"></i></a>
+      <a href="summary.html" id="navSummary" title="Summarizer"><i class="fa-solid fa-file-pen hover:text-blue-400"></i></a>
+      <a href="whiteboard.html" id="navWhiteboard" title="Whiteboard"><i class="fa-solid fa-pen-nib hover:text-blue-400"></i></a>
+    </nav>
+  </aside>
+
+  <!-- 📝 Main Notepad Section -->
+  <main class="flex-1 flex flex-col items-center overflow-hidden relative">
+
+    <!-- Toolbar -->
+    <div id="toolbar" class="flex items-center justify-center space-x-4 bg-[#1e293b] shadow-md rounded-b-xl py-3 px-6 mt-4">
+      <button id="btnNew" class="text-xl hover:text-blue-400" title="New"><i class="fa-solid fa-file"></i></button>
+      <button id="btnSave" class="text-xl hover:text-blue-400" title="Save"><i class="fa-solid fa-floppy-disk"></i></button>
+      <button id="btnSaveAs" class="text-xl hover:text-blue-400" title="Save As"><i class="fa-solid fa-file-export"></i></button>
+
+      <div class="h-6 border-l border-gray-500"></div>
+
+      <!-- Font Controls -->
+      <input type="color" id="colorFont" class="w-8 h-8 cursor-pointer rounded-full" title="Font Color" value="#000000">
+
+      <select id="fontSelect" class="bg-[#1e293b] border border-gray-500 rounded px-2 py-1 text-sm text-white cursor-pointer">
+        <option value="Arial">Arial</option>
+        <option value="Courier New">Courier New</option>
+        <option value="Times New Roman">Times New Roman</option>
+        <option value="Georgia">Georgia</option>
+        <option value="Verdana">Verdana</option>
+      </select>
+
+      <input type="range" id="sliderFontSize" min="12" max="48" value="16" class="w-24 accent-blue-400">
+      <span id="labelFontSize" class="text-sm text-gray-300">16</span>
+
+      <div class="h-6 border-l border-gray-500"></div>
+
+      <!-- Formatting -->
+      <button id="btnBold" class="text-lg font-bold hover:text-blue-400" title="Bold">B</button>
+      <button id="btnItalic" class="text-lg italic hover:text-blue-400" title="Italic">I</button>
+      <button id="btnUnderline" class="text-lg underline hover:text-blue-400" title="Underline">U</button>
+
+      <span id="statusLabel" class="ml-6 text-sm text-gray-400 italic">Saved</span>
+    </div>
+
+    <!-- Writing Area -->
+    <div id="editorFrame" class="relative w-[1600px] h-[900px] mt-4 border-2 border-gray-700 rounded-xl overflow-y-scroll bg-white text-black">
+      <div id="editor" contenteditable="true" class="p-6 w-full h-full outline-none text-lg font-normal leading-relaxed overflow-y-auto"></div>
+    </div>
+  </main>
+
+  <script src="notepad.js"></script>
+</body>
+</html>

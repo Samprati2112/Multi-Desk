@@ -1,0 +1,18 @@
+node_modules/
+dist/
+build/
+out/
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.swp
+
+# Electron / app runtime data
+multidesk-data/
+*.sqlite
+*.db
+
+# Optional local docs and exports
+*.pdf
+*.docx

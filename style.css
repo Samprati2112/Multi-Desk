@@ -1,0 +1,271 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    /* overflow: hidden; */
+}
+
+/* ----------------------------------------------NAvbar-------------------------------------------------- */
+
+.navbar{
+    width: 100vw;
+    max-width: auto;
+    height: 25px;
+    background-color: rgb(72, 0, 140);
+   
+}
+
+.navUl{
+    display: flex;
+    align-items: center;
+    list-style-type: none;
+    padding: 2px 10px;
+}
+
+.navUl li{
+    padding-right: 10px;
+    color: #fff;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.active{
+    color: #bcf7fc;
+    font-size: 17px;
+    text-decoration: underline;
+}
+/* --------------------------notepad---------------------------- */
+
+.notePAdDiv{
+    height: 96.5vh;
+    width: 99.9vw;
+    max-width: auto;
+    max-height: auto;
+    
+    
+}
+.notepad{
+    width: 100%;
+    height: 100%;
+    font-size: 2em;
+    border: none;
+    outline: none;
+    resize: none;
+    padding: 5px;
+}
+/* ----------------------to-do---------------------------------------- */
+.headingtodo{
+    margin: 10px;
+}
+.headerContainer{
+    min-width: 30vw;
+    width: 35vw;
+    margin: 10px;
+
+}
+.addItems{
+    width: 80%;
+    height: 50px;
+    font-size: 25px;
+    background-color: rgb(218, 218, 218);
+    padding: 5px;
+}
+.addTask{
+    width: 15%;
+    min-width: 2vw;
+    height: 50px;
+    font-size: 25px;
+    background-color: aliceblue;
+    border: 1px solid black;
+    padding: 5px;
+}
+
+.taskContainer{
+    /* max-width: 35vw; */
+    /* padding: 10px; */
+    /* border: 1px solid black; */
+    margin-left: 10px;
+}
+
+.taskDiv{
+    min-width: 20vw;
+    max-width: 50vw;
+    height: 3em;
+    margin: 10px;
+    display: flex;
+    align-items: center;
+    border: 1px solid rgb(175, 196, 225);
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+.taskName{
+    font-size: 1.5em;
+    font-weight: 600;
+    margin: 0 20px 0px 20px;
+}
+
+.status{
+    margin: 0px 10px 0 10px;
+    color: green;
+    font-weight: 600;
+}
+
+.delBtn,.editBtn{
+    height: 30px;
+    font-size: 15px;
+    border: none;
+    border-radius: 5px;
+    
+}
+
+.delBtn{
+    width: 70px;
+    margin-left: 5px;
+    background-color: red;
+    color: #fff;
+}
+
+.editBtn{
+    width: 50px;
+    background-color: aliceblue;  
+    border: #a1ecf3;  
+}
+
+
+.actions {  
+    display:flex; 
+    gap:8px; 
+}
+
+
+.disabled-div {
+    pointer-events: none; /* Prevents clicks and hover */
+    opacity: 0.5; /* Makes it look faded */
+    cursor: not-allowed; /* Shows a 'not-allowed' cursor */
+    min-width: 20vw;
+    max-width: 30vw;
+    height: 3em;
+    margin: 10px;
+    margin-left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid black;
+  }
+  /* --------------------calculator---------------------------------------- */
+  .headContainerCalc{
+    min-width: 40vw;
+    width: 60vw;
+    margin: 10px;
+
+}
+
+.textarea1{
+    width: 55vw;
+    height: 50px;
+    font-size: 25px;
+    background-color: rgb(255, 255, 255);
+    padding: 5px;
+    margin-bottom: 10px;
+    text-align: right;
+}
+
+.col1,.col2,.col3,.col4,.col5{
+    display: flex;
+    align-items: center;
+    width: 55vw;
+    height: 55px;
+    list-style-type: none;
+}
+
+.btn{
+    width: 13.40vw;
+    height: 50px;
+    font-size: 25px;
+    background-color: rgb(227, 227, 227);
+    padding: 5px auto auto;
+    margin-right: 8px;
+    border-radius: 5px;
+}
+
+/* --------------------notes---------------------------------------- */
+
+.container{
+    margin:10px 10px;
+    padding: 5px;
+}
+.h1Heading{
+    position: relative;
+    width: fit-content;
+    left: 50%;
+    right: 50%;
+    font-size: 50px;
+}
+
+.subHeading{
+    display: block;
+    list-style: disc; 
+    list-style-position: inside;
+    
+}
+
+.noteArea{
+    /* border: 2px solid black; */
+    width: 98vw;
+    max-width: auto;
+    max-height: auto;
+}
+/* ---------------------------------whiteBoard--------------------------------- */
+.boardContainer{
+    height: 92vh;
+    width: 99vw;
+    margin: 0 0 0px 5px;
+    display: flex;
+    align-items: center;
+}
+
+.tools{
+    background-color: rgba(179, 0, 255, 0.216);
+    height: 100%;
+    width: 10%;
+    border: 2px solid rgb(21, 0, 21);
+}
+
+.drawingArea{
+    width: 90%;
+    height: 100%;
+    border: 1px solid black;
+    padding: 0;
+    margin: 0;
+    display: block;
+    cursor: crosshair;
+}
+
+
+.toolsLi{
+    display: flex;
+}
+.toolsLiDiv{
+    border: 2px solid black;
+    height: 70px;
+    width: 50%;
+    text-align: center;
+    user-select: none; 
+    display:flex; 
+    align-items:center; 
+    justify-content:center; 
+    cursor:pointer;
+    user-select: none;
+}
+
+.shapesMenu{
+    display:none; 
+}
+.toolsLiDiv:hover { filter: brightness(0.95); }
+
+.activeTool{
+    background-color: #48008c;
+    color: #fff;
+}
